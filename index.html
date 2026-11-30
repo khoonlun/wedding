@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="my" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>Wedding Invitation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Serif Myanmar', serif;
+      background: #f8f3e9;
+      overflow: hidden; 
+    }
+
+    body.scroll-enabled {
+      overflow-y: auto; /* ဖွင့်ပြီးတာနဲ့ scroll ဖွင့်မယ် */
+    }
+
+    /* INVITATION PAGE */
+    .invitation {
+      min-height: 100vh;
+      width: 100%;
+      padding: 35px 18px 60px;
+      background-image:
+        linear-gradient(rgba(255,253,246,.35), rgba(255,253,246,.35)),
+        url("photo_2026-11-29_19-27-33.jpg");
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: repeat-y;
+      background-attachment: fixed;
+      overflow: hidden;
+      
+      /* ဖြည်းဖြည်းချင်း ပေါ်လာစေရန် အတွက် စတင်ပြင်ဆင်ခြင်း */
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 5s ease-out, transform 5s ease-out;
+    }
+
+    /* ဖိတ်စာကို ဖွင့်လိုက်တဲ့အခါ ဒီ Class ရောက်လာမယ် */
+    .invitation.show-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .content {
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      text-align: center;
+    }
+
+    /* HEADING */
+    .heading {
+      margin: 30px auto 35px;
+      padding: 20px 12px;
+      position: relative;
+    }
+
+    .heading::before,
+    .heading::after {
+      content: "❧";
+      display: block;
+      color: #a77a36;
+      font-size: 32px;
+      line-height: 1.5;
+    }
+
+    .heading h1 {
+      color: #79232d;
+      font-size: clamp(23px, 6vw, 32px);
+      font-weight: 700;
+      line-height: 1.8;
+      text-shadow: 1px 2px 3px #d8c6a5;
+    }
+
+    .heading p {
+      color: #a17b45;
+      font-size: 13px;
+      letter-spacing: 3px;
+      margin-top: 8px;
+    }
+
+    /* COUPLE PHOTO */
+    .photo-section {
+      margin: 25px auto 45px;
+      padding: 12px;
+      max-width: 340px;
+      position: relative;
+      background: rgba(255,252,242,.88);
+      border: 2px solid #b48a4b;
+      outline: 1px solid #d6bd8b;
+      outline-offset: 5px;
+      box-shadow: 0 8px 25px rgba(91,57,27,.18);
+    }
+
+    .photo-section::before,
+    .photo-section::after {
+      content: "✧";
+      position: absolute;
+      color: #a77a36;
+      font-size: 27px;
+    }
+
+    .photo-section::before { top: -17px; left: -16px; }
+    .photo-section::after { bottom: -17px; right: -16px; }
+
+    .couple-photo {
+      width: 100%;
+      height: 390px;
+      display: block;
+      object-fit: cover;
+      border: 1px solid #d2b77f;
+    }
+
+    .photo-caption {
+      color: #79232d;
+      font-size: 17px;
+      margin-top: 15px;
+      line-height: 2;
+    }
+
+    .details-title {
+      color: #79232d;
+      font-size: 23px;
+      margin: 35px 0 25px;
+      line-height: 1.8;
+    }
+
+    .details-title span {
+      display: block;
+      color: #a17b45;
+      font-size: 28px;
+    }
+
+    .detail-card {
+      position: relative;
+      margin: 22px auto;
+      padding: 25px 18px;
+      max-width: 390px;
+      background: rgba(255,251,239,.93);
+      border: 2px solid #c2a16a;
+      outline: 1px solid #e0cda6;
+      outline-offset: 4px;
+      box-shadow: 0 6px 18px rgba(100,65,30,.12);
+    }
+
+    .detail-card::before {
+      content: "❦";
+      display: block;
+      color: #a17b45;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .detail-card h3 {
+      color: #842b32;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .detail-card p {
+      color: #554638;
+      font-size: 15px;
+      line-height: 2.2;
+    }
+
+    .detail-card .value {
+      color: #8b6331;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .invitation-letter {
+      margin: 30px auto;
+      padding: 30px 15px;
+      max-width: 420px;
+      background: #fffcf8;
+      border: 1px solid #c2a16a;
+      box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px #e0cda6, 0 8px 20px rgba(0,0,0,0.05);
+      border-radius: 4px;
+      position: relative;
+      text-align: center;
+    }
+
+    .invitation-letter::before,
+    .invitation-letter::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 1px solid #c2a16a;
+    }
+    .invitation-letter::before {
+      top: 8px; left: 8px;
+      border-right: none; border-bottom: none;
+    }
+    .invitation-letter::after {
+      bottom: 8px; right: 8px;
+      border-left: none; border-top: none;
+    }
+
+    .letter-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 28px;
+      color: #a17b45;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .letter-title::after {
+      content: "♡";
+      display: block;
+      color: #c2a16a;
+      font-size: 16px;
+      margin-top: -5px;
+    }
+
+    .letter-text {
+      font-size: 15px;
+      color: #4a3b32;
+      line-height: 2.2;
+    }
+
+    .letter-text .parents {
+      font-size: 14px;
+      color: #79232d;
+    }
+
+    .letter-text .groom-bride {
+      font-size: 20px;
+      font-weight: 700;
+      color: #79232d;
+      margin: 8px 0 5px;
+      line-height: 1.5;
+    }
+
+    .letter-text .degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: #a17b45;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .letter-text .and {
+      font-size: 18px;
+      color: #a17b45;
+      margin: 15px 0;
+      display: block;
+      font-style: italic;
+    }
+
+    .letter-text .invite-line {
+      margin-top: 25px;
+      font-size: 15px;
+      color: #554638;
+      line-height: 2;
+    }
+
+    /* CALENDAR */
+    .calendar-container {
+      margin: 20px auto 25px;
+      padding: 20px 10px;
+      background: #fffcf5;
+      border-radius: 15px;
+      border: 1px solid #f0e4d0;
+      box-shadow: inset 0 0 10px rgba(180, 138, 75, 0.05);
+      text-align: center;
+    }
+
+    .calendar-header {
+      margin-bottom: 15px;
+    }
+
+    .calendar-month {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #79232d;
+      letter-spacing: 4px;
+      margin-bottom: 2px;
+    }
+
+    .calendar-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      color: #a17b45;
+      letter-spacing: 2px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px 2px;
+    }
+
+    .day-name {
+      color: #a17b45;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .day-number {
+      font-family: 'Playfair Display', serif;
+      color: #554638;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      width: 32px;
+      margin: auto;
+      position: relative;
+    }
+
+    .day-number.highlight {
+      background: #d58b9d;
+      color: #fff;
+      border-radius: 50%;
+      font-weight: bold;
+      box-shadow: 0 0 0 4px rgba(213, 139, 157, 0.15),
+                  0 0 0 8px rgba(213, 139, 157, 0.05);
+      z-index: 1;
+    }
+
+    .date-text {
+      margin-top: 20px;
+      color: #79232d;
+      line-height: 1.8;
+    }
+
+    .date-text h4 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .date-text p {
+      font-size: 14px;
+      color: #8b6331;
+    }
+
+    .gallery-section {
+      margin: 50px auto;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .gallery-title {
+      color: #79232d;
+      font-size: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .gallery-title span {
+      color: #a17b45;
+      font-size: 24px;
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding: 10px 5px 20px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; 
+      -ms-overflow-style: none;
+    }
+
+    .gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-item {
+      flex: 0 0 75%;
+      scroll-snap-align: center;
+      border: 4px solid #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(250, 245, 235, 0.98);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: 2px solid #c2a16a;
+      color: #79232d;
+      font-size: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      transition: 0.3s;
+    }
+
+    .lightbox-close:hover {
+      background: #c2a16a;
+      color: #fff;
+    }
+
+    .lightbox-content {
+      width: 90%;
+      max-width: 500px;
+      padding: 10px;
+      background: #fff;
+      border: 2px solid #d6bd8b;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .lightbox-btn {
+      background: transparent;
+      border: 1px solid #c2a16a;
+      color: #79232d;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .lightbox-btn:hover {
+      background: #f8f3e9;
+    }
+
+    .lightbox-counter {
+      color: #79232d;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* BOTTOM FOOTER */
+    .footer {
+      margin-top: 50px;
+      padding: 30px 10px;
+      color: #79232d;
+      line-height: 2.3;
+    }
+
+    .footer .ornament {
+      color: #a17b45;
+      font-size: 35px;
+    }
+
+    .footer h2 {
+      font-size: 21px;
+    }
+
+    /* CURTAIN SCREEN */
+    .curtain-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      background: #f8f3e9; 
+    }
+
+    .curtain {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background-image: url("photo_2026-11-29_18-34-30.jpg"); 
+      background-repeat: no-repeat;
+      background-size: 200% 100%;
+      transition: transform 2s cubic-bezier(.65,0,.35,1);
+      will-change: transform;
+    }
+
+    .curtain.left {
+      left: 0;
+      background-position: left center;
+      box-shadow: 5px 0 20px rgba(0,0,0,.4);
+    }
+
+    .curtain.right {
+      right: 0;
+      background-position: right center;
+      box-shadow: -5px 0 20px rgba(0,0,0,.4);
+    }
+
+    .open-button {
+      position: absolute;
+      z-index: 12;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      padding: 16px 27px;
+      border: 1px solid #e7ce9b;
+      border-radius: 3px;
+      background: rgba(80,35,25,.85);
+      color: #fff4d8;
+      font-family: inherit;
+      font-size: 16px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,.4);
+      transition: opacity 0.25s;
+    }
+
+    .open-button:hover {
+      background: rgba(110, 50, 35, 0.95);
+    }
+
+    /* Curtain ကို နှစ်ခြမ်းကွဲပြီး ဘေးကို ရွေ့မယ် */
+    .curtain-screen.open .left {
+      transform: translateX(-100%);
+    }
+
+    .curtain-screen.open .right {
+      transform: translateX(100%);
+    }
+
+    .curtain-screen.open .open-button {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .curtain-screen.hide {
+      display: none;
+    }
+
+    /* MOBILE */
+    @media (max-width: 480px) {
+      .invitation { padding: 20px 15px 45px; }
+      .heading { margin-top: 25px; }
+      .couple-photo { height: 350px; }
+      .detail-card { padding: 22px 13px; }
+      .gallery-item { flex: 0 0 85%; }
+      .calendar-container { padding: 15px 5px; }
+      .day-number { height: 30px; width: 30px; font-size: 13px; }
+      .invitation-letter { padding: 25px 10px; }
+      .letter-title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="invitation" id="invitationContent">
+  <div class="content">
+    <header class="heading">
+      <h1>လက်ထပ်မင်္ဂလာ<br>ဖိတ်ကြားလွှာ</h1>
+      <p>WEDDING INVITATION</p>
+    </header>
+
+    <section class="photo-section">
+      <img src="photo_2026-11-30_07-26-13.jpg" class="couple-photo" alt="သတို့သားနှင့် သတို့သမီး">
+      <p class="photo-caption">မောင်ချစ်ကိုနိုင် နှင့် မနိုင်းရွှေဇင်ဝင်းထက်</p>
+    </section>
+
+    <h2 class="details-title">
+      မင်္ဂလာအခမ်းအနား
+      <span>❦</span>
+    </h2>
+
+    <section class="invitation-letter">
+      <div class="letter-title">The Wedding of</div>
+      <div class="letter-text">
+        <p class="parents">နှစ်ဖက်မိဘများ အမှုးထား၍</p>
+        <p class="parents">ဦးထွန်းနိုင်+ဒေါ်ခင်မျိုးဝင်း တို့၏ သားကြီး</p>
+        <p class="groom-bride">မောင်ချစ်ကိုနိုင်</p>
+        <span class="degree">B.A (Eng)</span>
+        
+        <span class="and">နှင့်</span>
+        
+        <p class="parents">ဦးရွှေဇင်+ဒေါ်တင်တင်ဝင်း တို့၏ သမီးကြီး</p>
+        <p class="groom-bride">မနိုင်းရွှေဇင်ဝင်းထက်</p>
+        <span class="degree">B.A (Eng)</span>
+
+        <p class="invite-line">
+          တို့၏ မင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန်<br>
+          လေးစားစွာ ဖိတ်ကြားအပ်ပါတယ်
+        </p>
+      </div>
+    </section>
+
+    <section class="detail-card">
+      <h3>မင်္ဂလာရက်စွဲ</h3>
+      
+      <div class="calendar-container">
+        <div class="calendar-header">
+          <div class="calendar-month">DECEMBER</div>
+          <div class="calendar-year">2026</div>
+        </div>
+        <div class="calendar-grid">
+          <div class="day-name">နွေ</div>
+          <div class="day-name">လာ</div>
+          <div class="day-name">ဂါ</div>
+          <div class="day-name">ဟူး</div>
+          <div class="day-name">တေး</div>
+          <div class="day-name">ကြာ</div>
+          <div class="day-name">နေ</div>
+
+          <div class="day-number"></div>
+          <div class="day-number"></div>
+          <div class="day-number">1</div>
+          <div class="day-number">2</div>
+          <div class="day-number">3</div>
+          <div class="day-number highlight">4</div> 
+          <div class="day-number">5</div>
+          
+          <div class="day-number">6</div>
+          <div class="day-number">7</div>
+          <div class="day-number">8</div>
+          <div class="day-number">9</div>
+          <div class="day-number">10</div>
+          <div class="day-number">11</div>
+          <div class="day-number">12</div>
+          
+          <div class="day-number">13</div>
+          <div class="day-number">14</div>
+          <div class="day-number">15</div>
+          <div class="day-number">16</div>
+          <div class="day-number">17</div>
+          <div class="day-number">18</div>
+          <div class="day-number">19</div>
+          
+          <div class="day-number">20</div>
+          <div class="day-number">21</div>
+          <div class="day-number">22</div>
+          <div class="day-number">23</div>
+          <div class="day-number">24</div>
+          <div class="day-number">25</div>
+          <div class="day-number">26</div>
+          
+          <div class="day-number">27</div>
+          <div class="day-number">28</div>
+          <div class="day-number">29</div>
+          <div class="day-number">30</div>
+          <div class="day-number">31</div>
+        </div>
+
+        <div class="date-text">
+          <h4>၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၄ ရက်</h4>
+          <p>သောကြာနေ့</p>
+        </div>
+      </div>
+      
+      <p>နေ့ရက် - သောကြာနေ့</p>
+    </section>
+
+    <section class="detail-card">
+      <h3>မင်္ဂလာအချိန်</h3>
+      <p class="value">နံနက် (၈:၀၀) နာရီမှ (၁၁:၀၀) နာရီထိ</p>
+    </section>
+
+    <section class="detail-card">
+      <h3>မင်္ဂလာဌာန</h3>
+      <p class="value">၇၄ × ၁၁၅ လမ်းထောင့်</p>
+      <p class="value">"မန္တလာရာမကျောင်းတိုက်"</p>
+      <p>ပြည်ကြီးတံခွန်မြို့နယ်၊ မန္တလေးမြို့</p>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section">
+      <h2 class="gallery-title">
+        <span>❦</span> မင်္ဂလာပုံရိပ်လေးများ <span>❦</span>
+      </h2>
+      
+      <div class="gallery-track">
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="photo_2026-11-29_19-19-03.jpg" alt="Photo 1">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(1)">
+          <img src="photo_2026-11-29_19-15-55.jpg" alt="Photo 2">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(2)">
+          <img src="photo_2026-11-29_19-18-23.jpg" alt="Photo 3">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(3)">
+          <img src="photo_2026-11-29_19-24-21.jpg" alt="Photo 4">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(4)">
+          <img src="photo_2026-11-29_19-20-57.jpg" alt="Photo 5">
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="ornament">❦ ❦ ❦</div>
+      <h2>မင်္ဂလာရှိသောနေ့လေး ဖြစ်ပါစေ</h2>
+      <p>With Love & Best Wishes</p>
+    </footer>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div class="lightbox-content">
+    <img src="" id="lightboxImg" alt="Zoomed Photo">
+  </div>
+  <div class="lightbox-controls">
+    <button class="lightbox-btn" onclick="changePhoto(-1)">❮</button>
+    <span class="lightbox-counter" id="lightboxCounter">1 / 5</span>
+    <button class="lightbox-btn" onclick="changePhoto(1)">❯</button>
+  </div>
+</div>
+
+<div class="curtain-screen" id="curtainScreen">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <button class="open-button" id="openButton">
+    ဖိတ်စာဖွင့်ရန် ✨
+  </button>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="BGmusic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const curtainScreen = document.getElementById("curtainScreen");
+  const openButton = document.getElementById("openButton");
+  const invitationContent = document.getElementById("invitationContent");
+  const bgMusic = document.getElementById("bgMusic");
+  let opened = false;
+
+  openButton.addEventListener("click", function() {
+    if (opened) return;
+    opened = true;
+
+    bgMusic.volume = 0.6;
+    bgMusic.play().catch(function(err) {
+      console.log("Audio playback was blocked:", err);
+    });
+
+    curtainScreen.classList.add("open");
+    
+    document.body.classList.add("scroll-enabled");
+
+    setTimeout(() => {
+      invitationContent.classList.add("show-content");
+    }, 150); 
+
+    setTimeout(() => {
+      curtainScreen.classList.add("hide");
+    }, 2000); 
+  });
+
+
+  const galleryImages = [
+    "photo_2026-11-29_19-19-03.jpg",
+    "photo_2026-11-29_19-15-55.jpg",
+    "photo_2026-11-29_19-18-23.jpg",
+    "photo_2026-11-29_19-24-21.jpg",
+    "photo_2026-11-29_19-20-57.jpg"
+  ];
+
+  let currentIndex = 0;
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCounter = document.getElementById("lightboxCounter");
+
+  window.openLightbox = function(index) {
+    currentIndex = index;
+    updateLightbox();
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+  };
+
+  window.closeLightbox = function() {
+    lightbox.classList.remove("active");
+    document.body.style.overflow = "auto";
+  };
+
+  window.changePhoto = function(direction) {
+    currentIndex += direction;
+    if (currentIndex >= galleryImages.length) {
+      currentIndex = 0;
+    } else if (currentIndex < 0) {
+      currentIndex = galleryImages.length - 1;
+    }
+    updateLightbox();
+  };
+
+  function updateLightbox() {
+    lightboxImg.src = galleryImages[currentIndex];
+    lightboxCounter.innerText = (currentIndex + 1) + " / " + galleryImages.length;
+  }
+
+  lightbox.addEventListener("click", function(e) {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+</script>
+</body>
+</html>
