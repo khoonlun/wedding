@@ -21,7 +21,7 @@
     }
 
     body.scroll-enabled {
-      overflow-y: auto; /* ဖွင့်ပြီးတာနဲ့ scroll ဖွင့်မယ် */
+      overflow-y: auto;
     }
 
     /* INVITATION PAGE */
@@ -38,13 +38,11 @@
       background-attachment: fixed;
       overflow: hidden;
       
-      /* ဖြည်းဖြည်းချင်း ပေါ်လာစေရန် အတွက် စတင်ပြင်ဆင်ခြင်း */
       opacity: 0;
       transform: translateY(20px);
       transition: opacity 5s ease-out, transform 5s ease-out;
     }
 
-    /* ဖိတ်စာကို ဖွင့်လိုက်တဲ့အခါ ဒီ Class ရောက်လာမယ် */
     .invitation.show-content {
       opacity: 1;
       transform: translateY(0);
@@ -55,6 +53,20 @@
       max-width: 520px;
       margin: auto;
       text-align: center;
+    }
+
+    /* ===== SCROLL REVEAL (အသစ်ထည့်ထားသည်) ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: opacity 1.1s cubic-bezier(.22,.61,.36,1),
+                  transform 1.1s cubic-bezier(.22,.61,.36,1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* HEADING */
@@ -576,7 +588,6 @@
       background: rgba(110, 50, 35, 0.95);
     }
 
-    /* Curtain ကို နှစ်ခြမ်းကွဲပြီး ဘေးကို ရွေ့မယ် */
     .curtain-screen.open .left {
       transform: translateX(-100%);
     }
@@ -612,22 +623,22 @@
 
 <main class="invitation" id="invitationContent">
   <div class="content">
-    <header class="heading">
+    <header class="heading reveal">
       <h1>လက်ထပ်မင်္ဂလာ<br>ဖိတ်ကြားလွှာ</h1>
       <p>WEDDING INVITATION</p>
     </header>
 
-    <section class="photo-section">
+    <section class="photo-section reveal">
       <img src="photo_2026-11-30_07-26-13.jpg" class="couple-photo" alt="သတို့သားနှင့် သတို့သမီး">
       <p class="photo-caption">မောင်ချစ်ကိုနိုင် နှင့် မနိုင်းရွှေဇင်ဝင်းထက်</p>
     </section>
 
-    <h2 class="details-title">
+    <h2 class="details-title reveal">
       မင်္ဂလာအခမ်းအနား
       <span>❦</span>
     </h2>
 
-    <section class="invitation-letter">
+    <section class="invitation-letter reveal">
       <div class="letter-title">The Wedding of</div>
       <div class="letter-text">
         <p class="parents">နှစ်ဖက်မိဘများ အမှုးထား၍</p>
@@ -648,7 +659,7 @@
       </div>
     </section>
 
-    <section class="detail-card">
+    <section class="detail-card reveal">
       <h3>မင်္ဂလာရက်စွဲ</h3>
       
       <div class="calendar-container">
@@ -713,12 +724,12 @@
       <p>နေ့ရက် - သောကြာနေ့</p>
     </section>
 
-    <section class="detail-card">
+    <section class="detail-card reveal">
       <h3>မင်္ဂလာအချိန်</h3>
       <p class="value">နံနက် (၈:၀၀) နာရီမှ (၁၁:၀၀) နာရီထိ</p>
     </section>
 
-    <section class="detail-card">
+    <section class="detail-card reveal">
       <h3>မင်္ဂလာဌာန</h3>
       <p class="value">၇၄ × ၁၁၅ လမ်းထောင့်</p>
       <p class="value">"မန္တလာရာမကျောင်းတိုက်"</p>
@@ -726,7 +737,7 @@
     </section>
 
     <!-- GALLERY SECTION -->
-    <section class="gallery-section">
+    <section class="gallery-section reveal">
       <h2 class="gallery-title">
         <span>❦</span> မင်္ဂလာပုံရိပ်လေးများ <span>❦</span>
       </h2>
@@ -750,7 +761,7 @@
       </div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer reveal">
       <div class="ornament">❦ ❦ ❦</div>
       <h2>မင်္ဂလာရှိသောနေ့လေး ဖြစ်ပါစေ</h2>
       <p>With Love & Best Wishes</p>
@@ -811,6 +822,30 @@
     }, 2000); 
   });
 
+  
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px"
+    });
+
+    revealElements.forEach(function(el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    revealElements.forEach(function(el) {
+      el.classList.add("active");
+    });
+  }
 
   const galleryImages = [
     "photo_2026-11-29_19-19-03.jpg",
